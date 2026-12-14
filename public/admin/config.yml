@@ -73,11 +73,10 @@ collections:
         hint: 既存のタグと表記を揃える（大文字小文字も）
         widget: list
         min: 1
+      # 下書きは「PR が未マージ」で表す。lint が draft を必須にしているので値だけ持たせる。
       - name: draft
-        label: 下書き
-        hint: 公開するときに外す
-        widget: boolean
-        default: true
+        widget: hidden
+        default: false
       - name: body
         label: 本文
         hint: 見出しは H2 (##) から。画像はドラッグ＆ドロップで入れられる

@@ -1,0 +1,7 @@
+name = "sveltia-cms-auth"
+main = "src/index.js"
+compatibility_date = "2026-11-11"
+
+[vars]
+GITHUB_CLIENT_ID = "Iv23lilhmsApu8KKG16c"
+ALLOWED_DOMAINS = "shsw228.github.io"

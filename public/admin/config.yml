@@ -41,7 +41,7 @@ collections:
     extension: md
     format: frontmatter
     create: true
-    # 記事から ./images/... の相対パスで参照させる（Astro がビルド時に最適化する）。
+    # 記事から ./images/... の相対パスで参照させる（配信は元ファイルのまま。remarkArticleImages）。
     media_folder: images/{{filename}}
     public_folder: ./images/{{filename}}
     slug:

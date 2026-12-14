@@ -24,6 +24,12 @@ const { Content } = await render(about);
   ogImage={about.data.ogImage}
   canonicalURL={about.data.canonicalURL}
 >
+  <link
+    slot="head"
+    rel="alternate"
+    type="text/markdown"
+    href={new URL("about.md", Astro.site)}
+  />
   <Header />
 
   <Breadcrumb />

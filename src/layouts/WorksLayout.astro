@@ -9,12 +9,17 @@ import Footer from "@/components/Footer.astro";
 import config from "@/config";
 
 const { frontmatter } = Astro.props;
+const markdownURL = new URL(
+  Astro.url.pathname.replace(/\/$/, ".md"),
+  Astro.site
+);
 ---
 
 <Layout
   title={`${frontmatter.title} | ${config.site.title}`}
   description={frontmatter.description}
 >
+  <link slot="head" rel="alternate" type="text/markdown" href={markdownURL} />
   <Header />
   <Breadcrumb />
   <Main pageTitle={frontmatter.title}>

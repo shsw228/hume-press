@@ -2,11 +2,9 @@ import { defineCollection } from "astro:content";
 import { z } from "astro/zod";
 import { glob } from "astro/loaders";
 import config from "@/config";
+import { BLOG_PATH } from "./blogPath";
 
-// 記事原稿は外部リポジトリ (shsw228/hume.com) を兄弟ディレクトリとして参照する。
-// CI でも兄弟関係を保つようにチェックアウトしている。ARTICLES_DIR で上書き可能。
-export const BLOG_PATH =
-  process.env.ARTICLES_DIR ?? "../hume.com/articles";
+export { BLOG_PATH };
 
 // 旧スキーマ (pubDate / updatedDate) を AstroPaper スキーマ (pubDatetime / modDatetime)
 // にマップする。YAML は bare YYYY-MM-DD を UTC 0:00 の Date として読むため、

@@ -17,6 +17,8 @@ import {
 } from "@shikijs/transformers";
 import { transformerFileName } from "./src/utils/transformers/fileName";
 import config from "./astro-paper.config";
+import { BLOG_PATH } from "./src/blogPath";
+import { remarkArticleImages } from "./src/utils/remarkArticleImages";
 
 // GitHub Pages 配信のため base パスが必要。独自ドメイン化したら BASE_PATH を空文字に。
 const base = process.env.BASE_PATH ?? "/hume.com";
@@ -44,6 +46,7 @@ export default defineConfig({
       remarkToc,
       [remarkCollapse, { test: "Table of contents" }],
       [remarkLinkCard, { cache: false, shortenUrl: true }],
+      [remarkArticleImages, { articlesDir: BLOG_PATH, base }],
     ],
     shikiConfig: {
       themes: { light: "min-light", dark: "night-owl" },

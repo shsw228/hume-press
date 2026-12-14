@@ -1,0 +1,85 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+# 記事原稿は shsw228/hume.com の articles/ にある。保存すると記事ごとに PR ができ、
+# 「公開」でマージされる（lint は PR 上で走る）。
+backend:
+  name: github
+  repo: shsw228/hume.com
+  branch: main
+  # GitHub App のログインを仲介する Worker（sveltia-cms-auth）。
+  base_url: https://sveltia-cms-auth.shsw228.workers.dev
+  commit_messages:
+    create: "[docs] {{slug}} の記事を追加"
+    update: "[docs] {{slug}} の記事を更新"
+    delete: "[docs] {{slug}} の記事を削除"
+    uploadMedia: "[docs] {{path}} を追加"
+    deleteMedia: "[docs] {{path}} を削除"
+
+publish_mode: editorial_workflow
+site_url: https://shsw228.github.io/hume.com/
+
+# 日本語のタイトルや画像名をファイル名に入れない（lint がファイル名を英小文字に限っている）。
+slug:
+  encoding: ascii
+  timezone: local
+
+media_folder: articles/images
+media_libraries:
+  all:
+    slugify_filename: true
+    transformations:
+      raster_image:
+        format: webp
+        quality: 85
+        width: 2048
+        height: 2048
+
+collections:
+  - name: articles
+    label: 記事
+    label_singular: 記事
+    folder: articles
+    extension: md
+    format: frontmatter
+    create: true
+    # 記事から ./images/... の相対パスで参照させる（Astro がビルド時に最適化する）。
+    media_folder: images/{{filename}}
+    public_folder: ./images/{{filename}}
+    slug:
+      template: "{{pubDate}}-{{slug}}"
+      editable: [create]
+      hint: "URL になります。YYYY-MM-DD-英小文字とハイフン（例: 2026-12-14-rust-async-basics）。公開後は変えられません。"
+      pattern:
+        - '^\d{4}-\d{2}-\d{2}-[a-z0-9]+(-[a-z0-9]+)*$'
+        - "YYYY-MM-DD-英小文字・数字・ハイフンで入力してください"
+    summary: "{{pubDate}}　{{title}}"
+    fields:
+      - name: title
+        label: タイトル
+        widget: string
+      - name: description
+        label: 説明
+        hint: 一覧と OGP に出る短い文（20〜160 文字）
+        widget: string
+        minlength: 20
+        maxlength: 160
+      - name: pubDate
+        label: 公開日
+        hint: ファイル名の日付と揃える
+        widget: datetime
+        type: date
+        default: "{{now}}"
+      - name: tags
+        label: タグ
+        hint: 既存のタグと表記を揃える（大文字小文字も）
+        widget: list
+        min: 1
+      - name: draft
+        label: 下書き
+        hint: 公開するときに外す
+        widget: boolean
+        default: true
+      - name: body
+        label: 本文
+        hint: 見出しは H2 (##) から。画像はドラッグ＆ドロップで入れられる
+        widget: markdown
+        default: "## はじめに\n\n## 背景\n\n## 本題\n\n## まとめ\n"

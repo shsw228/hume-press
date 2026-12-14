@@ -1,18 +1,19 @@
+import { relative, resolve } from "node:path";
 import { getRelativeLocaleUrl } from "astro:i18n";
 import { BLOG_PATH } from "@/content.config";
 import { slugifyStr } from "./slugify";
 import config from "@/config";
 
+// filePath is relative to the project root while ARTICLES_DIR may be absolute
+// (make preview passes one), so compare resolved paths.
 function getPostPathSegments(filePath: string | undefined): string[] {
-  return (
-    filePath
-      ?.replace(BLOG_PATH, "")
-      .split("/")
-      .filter(path => path !== "")
-      .filter(path => !path.startsWith("_"))
-      .slice(0, -1)
-      .map(segment => slugifyStr(segment)) ?? []
-  );
+  if (!filePath) return [];
+  return relative(resolve(BLOG_PATH), resolve(filePath))
+    .split(/[\\/]/)
+    .filter(path => path !== "")
+    .filter(path => !path.startsWith("_"))
+    .slice(0, -1)
+    .map(segment => slugifyStr(segment));
 }
 
 function getIdSlug(id: string): string {

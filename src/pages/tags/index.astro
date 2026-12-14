@@ -11,7 +11,7 @@ import { postFilter } from "@/utils/postFilter";
 import { useTranslations } from "@/i18n";
 import config from "@/config";
 
-const posts = await getCollection("posts", (entry) => postFilter(entry));
+const posts = await getCollection("posts", entry => postFilter(entry));
 // Most-used tags first, then alphabetical — a small "popular first" touch.
 const tags = getUniqueTags(posts).sort(
   (a, b) => b.count - a.count || a.tagName.localeCompare(b.tagName)

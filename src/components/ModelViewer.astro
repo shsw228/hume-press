@@ -133,16 +133,36 @@ const modelUrl = import.meta.env.BASE_URL + src;
 
     const fLight = pane.addFolder({ title: "Light" });
     fLight
-      .addBinding(params, "exposure", { min: 0.2, max: 3, step: 0.05, label: "Exposure" })
+      .addBinding(params, "exposure", {
+        min: 0.2,
+        max: 3,
+        step: 0.05,
+        label: "Exposure",
+      })
       .on("change", ev => (renderer.toneMappingExposure = ev.value));
     fLight
-      .addBinding(params, "key", { min: 0, max: 6, step: 0.1, label: "Key light" })
+      .addBinding(params, "key", {
+        min: 0,
+        max: 6,
+        step: 0.1,
+        label: "Key light",
+      })
       .on("change", ev => (key.intensity = ev.value));
     fLight
-      .addBinding(params, "ambient", { min: 0, max: 4, step: 0.1, label: "Ambient" })
+      .addBinding(params, "ambient", {
+        min: 0,
+        max: 4,
+        step: 0.1,
+        label: "Ambient",
+      })
       .on("change", ev => (hemi.intensity = ev.value));
     fLight
-      .addBinding(params, "reflection", { min: 0, max: 3, step: 0.05, label: "Reflection" })
+      .addBinding(params, "reflection", {
+        min: 0,
+        max: 3,
+        step: 0.05,
+        label: "Reflection",
+      })
       .on("change", ev => (scene.environmentIntensity = ev.value));
 
     const fMat = pane.addFolder({ title: "Material" });
@@ -150,16 +170,31 @@ const modelUrl = import.meta.env.BASE_URL + src;
       .addBinding(params, "mountColor", { label: "Mount color" })
       .on("change", ev => holderMat.color.set(ev.value));
     fMat
-      .addBinding(params, "mountMetal", { min: 0, max: 1, step: 0.02, label: "Mount metalness" })
+      .addBinding(params, "mountMetal", {
+        min: 0,
+        max: 1,
+        step: 0.02,
+        label: "Mount metalness",
+      })
       .on("change", ev => (holderMat.metalness = ev.value));
     fMat
       .addBinding(params, "bracketColor", { label: "Bracket color" })
       .on("change", ev => bracketMat.color.set(ev.value));
     fMat
-      .addBinding(params, "bracketMetal", { min: 0, max: 1, step: 0.02, label: "Bracket metalness" })
+      .addBinding(params, "bracketMetal", {
+        min: 0,
+        max: 1,
+        step: 0.02,
+        label: "Bracket metalness",
+      })
       .on("change", ev => (bracketMat.metalness = ev.value));
     fMat
-      .addBinding(params, "roughness", { min: 0, max: 1, step: 0.02, label: "Roughness" })
+      .addBinding(params, "roughness", {
+        min: 0,
+        max: 1,
+        step: 0.02,
+        label: "Roughness",
+      })
       .on("change", ev => {
         holderMat.roughness = ev.value;
         bracketMat.roughness = ev.value;

@@ -4,13 +4,13 @@ on:
   push:
     branches: [main]
     paths:
-      - 'src/**'
-      - 'public/**'
-      - 'astro.config.ts'
-      - 'package.json'
-      - 'package-lock.json'
-      - 'tsconfig.json'
-      - '.github/workflows/dispatch.yml'
+      - "src/**"
+      - "public/**"
+      - "astro.config.ts"
+      - "package.json"
+      - "package-lock.json"
+      - "tsconfig.json"
+      - ".github/workflows/dispatch.yml"
   workflow_dispatch:
 
 jobs:

@@ -16,15 +16,14 @@ type Props = {
   heading?: "h2" | "h3" | "span";
 } & CollectionEntry<"posts">;
 
+const { id, data, filePath, showDesc = false, heading = "span" } = Astro.props;
 const {
-  id,
-  data,
-  filePath,
-  showDesc = false,
-  heading = "span",
-} = Astro.props;
-const { title, description, pubDatetime, modDatetime, timezone: postTimezone } =
-  data;
+  title,
+  description,
+  pubDatetime,
+  modDatetime,
+  timezone: postTimezone,
+} = data;
 
 const Title = heading;
 

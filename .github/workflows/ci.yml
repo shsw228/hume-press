@@ -1,0 +1,46 @@
+name: CI
+
+# main への push はそのまま本番の再ビルドを起動する（dispatch.yml）ので、PR の時点で落とす。
+on:
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: hume-press
+
+      # 記事原稿は兄弟ディレクトリの ../hume.com/articles から読む。
+      - uses: actions/checkout@v4
+        with:
+          repository: shsw228/hume.com
+          path: hume.com
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: hume-press/package-lock.json
+
+      - name: Install dependencies
+        working-directory: hume-press
+        run: npm ci
+
+      - name: Lint
+        working-directory: hume-press
+        run: npm run lint
+
+      - name: Format
+        working-directory: hume-press
+        run: npm run format:check
+
+      - name: Build
+        working-directory: hume-press
+        run: npm run build

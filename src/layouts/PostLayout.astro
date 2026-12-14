@@ -25,14 +25,14 @@ const markdownURL = new URL(
 const structuredData = {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
-  headline: title ?? site.title,
-  image: ogImage,
+  "headline": title ?? site.title,
+  "image": ogImage,
   ...(pubDatetime && { datePublished: pubDatetime.toISOString() }),
   ...(modDatetime && { dateModified: modDatetime.toISOString() }),
-  author: [
+  "author": [
     {
       "@type": "Person",
-      name: site.author,
+      "name": site.author,
       ...(site.profile && { url: site.profile }),
     },
   ],
@@ -46,7 +46,6 @@ const structuredData = {
 
     <!-- Raw Markdown twin for LLMs / agents -->
     <link rel="alternate" type="text/markdown" href={markdownURL} />
-
 
     {
       pubDatetime && (

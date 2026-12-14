@@ -32,10 +32,26 @@ const isActive = (path: string) => {
 };
 
 const navItems = [
-  { href: getRelativeLocaleUrl(locale, "posts"), label: t.nav.posts, active: isActive("/posts") },
-  { href: getRelativeLocaleUrl(locale, "tags"), label: t.nav.tags, active: isActive("/tags") },
-  { href: getRelativeLocaleUrl(locale, "works"), label: "Works", active: isActive("/works") },
-  { href: getRelativeLocaleUrl(locale, "about"), label: t.nav.about, active: isActive("/about") },
+  {
+    href: getRelativeLocaleUrl(locale, "posts"),
+    label: t.nav.posts,
+    active: isActive("/posts"),
+  },
+  {
+    href: getRelativeLocaleUrl(locale, "tags"),
+    label: t.nav.tags,
+    active: isActive("/tags"),
+  },
+  {
+    href: getRelativeLocaleUrl(locale, "works"),
+    label: "Works",
+    active: isActive("/works"),
+  },
+  {
+    href: getRelativeLocaleUrl(locale, "about"),
+    label: t.nav.about,
+    active: isActive("/about"),
+  },
 ];
 
 const iconBtn =
@@ -62,7 +78,10 @@ const iconBtn =
     </a>
 
     <div class="flex items-center gap-0.5 sm:gap-1">
-      <nav aria-label={t.nav.posts} class="hidden sm:flex sm:items-center sm:gap-0.5">
+      <nav
+        aria-label={t.nav.posts}
+        class="hidden sm:flex sm:items-center sm:gap-0.5"
+      >
         {
           navItems.map(item => (
             <a
@@ -86,7 +105,10 @@ const iconBtn =
         features.showArchives && (
           <LinkButton
             href={getRelativeLocaleUrl(locale, "archives")}
-            class:list={[iconBtn, { "bg-muted text-foreground": isActive("/archives") }]}
+            class:list={[
+              iconBtn,
+              { "bg-muted text-foreground": isActive("/archives") },
+            ]}
             title={t.nav.archives}
             aria-label={t.nav.archives}
           >
@@ -99,7 +121,10 @@ const iconBtn =
         features.search !== false && (
           <LinkButton
             href={getRelativeLocaleUrl(locale, "search")}
-            class:list={[iconBtn, { "bg-muted text-foreground": isActive("/search") }]}
+            class:list={[
+              iconBtn,
+              { "bg-muted text-foreground": isActive("/search") },
+            ]}
             title={t.nav.search}
             aria-label={t.nav.search}
           >

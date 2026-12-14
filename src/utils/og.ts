@@ -20,10 +20,17 @@ async function loadLatinFonts(url: URL): Promise<SatoriFont[]> {
     fetch(experimental_getFontFileURL(regular, url)).then(res =>
       res.arrayBuffer()
     ),
-    fetch(experimental_getFontFileURL(bold, url)).then(res => res.arrayBuffer()),
+    fetch(experimental_getFontFileURL(bold, url)).then(res =>
+      res.arrayBuffer()
+    ),
   ]);
   return [
-    { name: "Google Sans Code", data: regularData, weight: 400, style: "normal" },
+    {
+      name: "Google Sans Code",
+      data: regularData,
+      weight: 400,
+      style: "normal",
+    },
     { name: "Google Sans Code", data: boldData, weight: 700, style: "normal" },
   ];
 }

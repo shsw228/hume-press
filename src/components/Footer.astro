@@ -21,7 +21,9 @@ const earliestYear = posts.length
   ? Math.min(...posts.map(p => p.data.pubDatetime.getFullYear()))
   : currentYear;
 const yearLabel =
-  earliestYear === currentYear ? `${currentYear}` : `${earliestYear}–${currentYear}`;
+  earliestYear === currentYear
+    ? `${currentYear}`
+    : `${earliestYear}–${currentYear}`;
 ---
 
 <footer

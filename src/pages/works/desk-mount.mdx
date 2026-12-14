@@ -12,7 +12,10 @@ import tab from "@/assets/works/fem_contours_tab.png";
 
 ニトリのデスク（プレフェ セット）の天板に元から開いている M8 穴を利用して、Mac Mini 用の VESA マウント（<a href="https://www.amazon.co.jp/dp/B0717152XT?tag=shsw228-22" target="_blank" rel="sponsored nofollow noopener">Amazon: B0717152XT</a>）を机裏に取り付けるための変換ブラケット（2 枚タブ, A5052 t5）。Mac Mini（M1・クラムシェル運用）を VESA ホルダーに載せ、それを机側の M8 穴へ橋渡しする。Blender で設計し、書き出した GLB を three.js で表示している。
 
-<ModelViewer src="models/desk-mount.glb" ariaLabel="Mac Mini マウントの3Dモデル" />
+<ModelViewer
+  src="models/desk-mount.glb"
+  ariaLabel="Mac Mini マウントの3Dモデル"
+/>
 
 - **対象**: Mac Mini M1 / VESA 100 ホルダー（市販品）→ 机 M8 タップ穴 ×4
 - **ブラケット**: 2 枚タブ方式、A5052 t5、M8 バカ穴 ×2 + M4 タップ ×2（1 枚あたり）
@@ -26,11 +29,11 @@ import tab from "@/assets/works/fem_contours_tab.png";
 
 ### 形状 3 案（板厚 t5 / ホルダー荷重 16N 想定）
 
-| 形状 | 質量 [g] | 最大変位 [mm] | 最大 von Mises [MPa] | 安全率 |
-| --- | ---: | ---: | ---: | ---: |
-| Solid（1 枚） | 292.6 | 0.0042 | 1.76 | 111 |
-| H 肉抜き（1 枚） | 214.6 | 0.0064 | 2.86 | 68 |
-| **2 枚タブ** | **154.6** | **0.0040** | **1.69** | **116** |
+| 形状             |  質量 [g] | 最大変位 [mm] | 最大 von Mises [MPa] |  安全率 |
+| ---------------- | --------: | ------------: | -------------------: | ------: |
+| Solid（1 枚）    |     292.6 |        0.0042 |                 1.76 |     111 |
+| H 肉抜き（1 枚） |     214.6 |        0.0064 |                 2.86 |      68 |
+| **2 枚タブ**     | **154.6** |    **0.0040** |             **1.69** | **116** |
 
 2 枚タブが最軽量（−47% vs Solid）かつ最も低応力。各タブが半荷重を短い経路（2×M4 → 2×M8）で受け、中央ウェブ（死荷重）を除去できるため。応力は M8 固定穴の縁に集中する。
 

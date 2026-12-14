@@ -78,7 +78,12 @@ const labelClass =
       <div class="mt-5 flex flex-wrap gap-2">
         {
           socials.map(({ name, url }) => (
-            <a href={url} target="_blank" rel="noopener noreferrer" class={pillClass}>
+            <a
+              href={url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class={pillClass}
+            >
               {socialLabel(name)}
               <span aria-hidden="true">↗</span>
             </a>
@@ -90,7 +95,11 @@ const labelClass =
           class={pillClass}
           aria-label="RSS Feed"
         >
-          <IconRss width={14} height={14} class="stroke-current rtl:-rotate-90" />
+          <IconRss
+            width={14}
+            height={14}
+            class="stroke-current rtl:-rotate-90"
+          />
           RSS
         </a>
       </div>
